@@ -15,11 +15,29 @@
 
 - 数学基础 & Python 编程
 - 深度学习基础（CNN / RNN / 优化器 / 正则化）
-- Transformer 架构
 - 预训练与微调
 - 迁移学习
-- RAG 检索增强生成
 - 多智能体系统
+
+---
+
+## 2026-12-02
+
+### 新增 · Agent 智能体模块完成（原「进行中」→ 已完成）
+
+- **原理文档**（`docs/agent/`）：
+  - `react.md` — ReAct 循环：Thought/Action/Observation 协议、POMDP 形式化、步数上限与错误回填
+  - `tool-calling.md` — 工具调用：schema 约束解码、工具设计六条原则、注入与副作用防护
+  - `planning-and-reflection.md` — Plan-and-Execute / replan / Reflection 的收益与饱和点
+  - `memory.md` — 三层记忆、相关性·重要性·新近性打分、摘要压缩与记忆污染
+  - `README.md` 重写为模块索引（含阅读顺序与关联实战）
+- **标准伪代码**（`pseudocode/agent/`）：`react_loop.md`、`tool_calling.md`、`planning.md`、`memory.md`
+- **可运行实战**（`code/07-agent/`，纯标准库、零 API Key）：
+  - `mini_agent_from_scratch.py` — `ToolRegistry` + `parse_step` + `ReActAgent`，含 AST 白名单安全计算器与脚本模型 `ScriptedLLM`
+  - `plan_and_reflect_demo.py` — `PlanAndExecuteAgent`（含 replan）、`ReflectiveWriter`、`ConversationMemory`
+- **测试**：新增 `tests/test_mini_agent.py`（32 项），全仓 50 → **82 passed**
+- **CI**：冒烟步骤扩展至 Transformer / RAG / Agent 六个脚本，保证新增模块端到端可运行
+- README 模块进度表与测试说明同步更新
 
 ---
 
