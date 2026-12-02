@@ -24,7 +24,7 @@
 | Transformer 架构 | `docs/transformer/` · `code/03-transformer/` | ✅ 已完成（自注意力 / 多头 / 位置编码） |
 | 预训练与微调 | `docs/pretrain-finetune/` | 📅 规划中 |
 | 迁移学习 | `docs/transfer-learning/` | 📅 规划中 |
-| RAG 检索增强生成 | `docs/rag/` | 📅 规划中 |
+| RAG 检索增强生成 | `docs/rag/` · `code/06-rag/` | ✅ 已完成（向量检索 / 分块 / 评估，零 Key 实战） |
 | Agent 智能体 | `docs/agent/` · `code/07-agent/` | 🚧 进行中 |
 | 多智能体系统 | `docs/multi-agent/` | 📅 规划中 |
 
