@@ -21,7 +21,7 @@
 | 数学基础 & Python 编程 | `docs/fundamentals/` | 📅 规划中 |
 | 传统机器学习 | `docs/traditional-ml/` · `code/01-traditional-ml/` | ✅ 已完成 |
 | 深度学习基础 | `docs/deep-learning/` | 📅 规划中 |
-| Transformer 架构 | `docs/transformer/` | 📅 规划中 |
+| Transformer 架构 | `docs/transformer/` · `code/03-transformer/` | ✅ 已完成（自注意力 / 多头 / 位置编码） |
 | 预训练与微调 | `docs/pretrain-finetune/` | 📅 规划中 |
 | 迁移学习 | `docs/transfer-learning/` | 📅 规划中 |
 | RAG 检索增强生成 | `docs/rag/` | 📅 规划中 |

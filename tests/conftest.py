@@ -14,9 +14,15 @@ import types
 from pathlib import Path
 
 # 把业务代码目录加入 sys.path，使测试可 `import linear_regression_gd` 等
-CODE_DIR = Path(__file__).resolve().parents[1] / "code" / "01-traditional-ml"
+ROOT = Path(__file__).resolve().parents[1]
+CODE_DIR = ROOT / "code" / "01-traditional-ml"
 if str(CODE_DIR) not in sys.path:
     sys.path.insert(0, str(CODE_DIR))
+
+# Transformer 模块的实战脚本（numpy 实现，无重型依赖）
+TRANSFORMER_DIR = ROOT / "code" / "03-transformer"
+if str(TRANSFORMER_DIR) not in sys.path:
+    sys.path.insert(0, str(TRANSFORMER_DIR))
 
 
 def _install_matplotlib_stub() -> None:
