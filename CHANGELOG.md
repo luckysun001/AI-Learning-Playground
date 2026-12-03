@@ -11,11 +11,37 @@
 
 ## [未发布]
 
-数学基础 & Python 编程模块仍在建设中（1/4 完成），欢迎参与贡献：
+数学基础 & Python 编程模块仍在建设中（2/4 完成），欢迎参与贡献：
 
-- 概率与信息论
 - 梯度与凸性
 - Python 工程化
+
+---
+
+## 2026-12-03 · 数学基础（概率与信息论）
+
+### 新增 · 概率与信息论（🚧 1/4 → 2/4）
+
+- `docs/fundamentals/probability-and-bayes.md`：条件概率与贝叶斯公式、Beta-Binomial 共轭、MAP 与 L1/L2 正则的对应、加性平滑的 Dirichlet 解释、偏差-方差分解与最优收缩量、蒙特卡洛 $1/\sqrt n$、float64 的两道下溢坎。
+- `docs/fundamentals/information-theory.md`：惊讶度到熵、Gibbs 不等式、**最大似然 = 最小交叉熵**及其 $(K-1)/2n$ 有限样本偏差、温度与困惑度、标签平滑的闭式最优解 $L^*=H(q^*)$、KL 的两个方向、log-sum-exp、互信息的估计偏差。
+- `pseudocode/fundamentals/probability-bayes.md`、`pseudocode/fundamentals/information-theory.md`：两篇伪代码，标出「三不要」（概率域算后验 / 连乘序列概率 / 把 KL 当距离）。
+- `code/00-fundamentals/information_theory_demo.py`（六段实验，纯 NumPy）：熵的上界、MLE 与交叉熵的偏差、温度扫描、标签平滑最优解、前向/反向 KL 拟合双峰、log-sum-exp 上溢。
+- `code/00-fundamentals/bayes_estimation_demo.py`（五段实验，纯 NumPy）：网格贝叶斯与共轭解析解互验、先验强度、加性平滑的三词表对照、收缩估计的偏差-方差、蒙特卡洛收敛率、概率连乘下溢。
+- `tests/test_probability.py`：42 项等式级测试（恒等式、闭式最优解、极值性质、收敛率）。
+
+### 变更
+
+- 全仓测试 252 → **294 passed**；CI 冒烟脚本 25 → 27 个。
+- `docs/fundamentals/README.md`：进度 2/4，文档索引与代码表各补两行，误区速查补 6 条。
+- `code/00-fundamentals/README.md`：脚本表扩到 4 个，「反直觉结果」补 8 条实测数字。
+
+### 实测结论（非杜撰，均可在脚本中复现）
+
+- 标签平滑 $\varepsilon=0.1,K=10$：最优置信度封顶 0.91、对应 logit gap 4.51、**最优损失 0.5003 而不是 0**。
+- 有限样本偏差：$K=8,n=10$ 时 $\mathbb{E}[D(\hat p\Vert p)]=3.62\times10^{-1}$，理论值 $3.5\times10^{-1}$。
+- 前向 KL 拟合双峰得 $\mu=0,\sigma=2.07$（矩匹配）；反向 KL 得 $\mu=-2.00,\sigma=0.50$、$D=\ln2$。
+- 平滑系数：$V=50/200/1000$ 时最优 $k=0.5/0.1/0.02$，默认 add-1 的困惑度劣化 $4.2\%/58.6\%/71.5\%$。
+- 网格贝叶斯与解析 $\mathrm{Beta}(9,5)$ 最大逐点差 $7.11\times10^{-15}$；收缩最优 $\lambda^*=\sigma^2/\theta^2$，MSE 由 0.2 降到 0.1667。
 
 ---
 
