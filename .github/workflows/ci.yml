@@ -45,6 +45,11 @@ jobs:
         run: |
           python code/01-traditional-ml/linear_regression_gd.py
           python code/01-traditional-ml/kmeans_scratch.py
+          python code/02-deep-learning/mlp_from_scratch.py
+          python code/02-deep-learning/optimizers_demo.py
+          python code/02-deep-learning/cnn_from_scratch.py
+          python code/02-deep-learning/rnn_from_scratch.py
+          python code/02-deep-learning/regularization_demo.py
           python code/03-transformer/attention_from_scratch.py
           python code/06-rag/mini_rag_from_scratch.py
           python code/07-agent/mini_agent_from_scratch.py

@@ -20,7 +20,7 @@
 |---|---|---|
 | 数学基础 & Python 编程 | `docs/fundamentals/` | 📅 规划中 |
 | 传统机器学习 | `docs/traditional-ml/` · `code/01-traditional-ml/` | ✅ 已完成 |
-| 深度学习基础 | `docs/deep-learning/` | 📅 规划中 |
+| 深度学习基础 | `docs/deep-learning/` · `code/02-deep-learning/` | ✅ 已完成（反向传播 / CNN / RNN / 优化器 / 正则化，NumPy 手写） |
 | Transformer 架构 | `docs/transformer/` · `code/03-transformer/` | ✅ 已完成（自注意力 / 多头 / 位置编码） |
 | 预训练与微调 | `docs/pretrain-finetune/` | 📅 规划中 |
 | 迁移学习 | `docs/transfer-learning/` | 📅 规划中 |
@@ -109,11 +109,11 @@ python linear_regression_gd.py
 
 ## 🧪 测试
 
-仓库为 `code/` 下的「从零实现」算法提供了 pytest 基线测试（共 112 项），覆盖线性回归 / 逻辑回归 /
-决策树（CART）/ K-Means / WOE-IV / 客户流失特征工程，Transformer（自注意力 / 多头 / 位置编码），
-RAG（分块 / 混合检索 / 评估），Agent（ReAct 循环 / 工具调用 / 规划反思 / 记忆），
-多智能体（黑板 / 流水线 / 中心调度 / 辩论共识），以及案例脚本的端到端冒烟。
-后四个模块的测试全部零 API Key、确定性可复现。
+仓库为 `code/` 下的「从零实现」算法提供了 pytest 基线测试（共 141 项），覆盖线性回归 / 逻辑回归 /
+决策树（CART）/ K-Means / WOE-IV / 客户流失特征工程，深度学习基础（反向传播 / CNN / RNN / 优化器 / 正则化），
+Transformer（自注意力 / 多头 / 位置编码），RAG（分块 / 混合检索 / 评估），
+Agent（ReAct 循环 / 工具调用 / 规划反思 / 记忆），多智能体（黑板 / 流水线 / 中心调度 / 辩论共识），
+以及案例脚本的端到端冒烟。深度学习及之后的五个模块全部零 API Key、确定性可复现。
 
 ```bash
 pip install -r requirements-base.txt

@@ -14,13 +14,35 @@
 以下模块仍在建设中，欢迎参与贡献：
 
 - 数学基础 & Python 编程
-- 深度学习基础（CNN / RNN / 优化器 / 正则化）
 - 预训练与微调
 - 迁移学习
 
 ---
 
 ## 2026-12-03
+
+### 新增 · 深度学习基础模块完成（📅 规划中 → ✅ 已完成）
+
+- **原理文档**（`docs/deep-learning/`）：
+  - `backpropagation.md` — 计算图、VJP、softmax-CE 合并求导、梯度检查与数值稳定
+  - `cnn.md` — 局部连接与权值共享、输出尺寸/参数量/感受野递推、im2col 的代价
+  - `rnn.md` — 隐状态、BPTT 的 $\rho^T$ 连乘、梯度消失/爆炸、LSTM 加法路径
+  - `optimizers.md` — SGD/Momentum/RMSProp/Adam 偏差修正/AdamW 解耦衰减、warmup+cosine
+  - `regularization.md` — L2=高斯 MAP、Dropout 期望一致、BN、早停、泛化间隙
+- **标准伪代码**（`pseudocode/deep-learning/`）：上述五篇各一份
+- **可运行实战**（`code/02-deep-learning/`，纯 NumPy、零框架依赖）：
+  - `mlp_from_scratch.py` — 前向/反向/He 初始化/L2/Dropout/中心差分梯度检查
+  - `optimizers_demo.py` — 五种优化器对比 + Adam 偏差修正与 AdamW 解耦衰减验证
+  - `cnn_from_scratch.py` — im2col 卷积与反向、最大池化 argmax 回传、TinyCNN
+  - `rnn_from_scratch.py` — Vanilla RNN、BPTT、全局范数梯度裁剪、$\|\partial h_T/\partial h_0\|$ 衰减实测
+  - `regularization_demo.py` — 40 样本 + 16 维噪声特征下的 L2/Dropout/早停对照（间隙 0.32 → 0.19）
+- **测试**：新增 `tests/test_deep_learning.py`（29 项），全仓 112 → **141 passed**
+- **CI**：冒烟步骤扩展到 13 个脚本（新增 5 个深度学习脚本）
+- README 模块进度表、测试说明与 CHANGELOG 同步更新
+
+---
+
+## 2026-12-03 · 多智能体
 
 ### 新增 · 多智能体系统模块完成（📅 规划中 → ✅ 已完成）
 
