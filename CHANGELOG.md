@@ -14,7 +14,29 @@
 以下模块仍在建设中，欢迎参与贡献：
 
 - 数学基础 & Python 编程
-- 迁移学习
+
+---
+
+## 2026-12-03 · 迁移学习
+
+### 新增 · 迁移学习模块完成（📅 规划中 → ✅ 已完成）
+
+- **原理文档**（`docs/transfer-learning/`）：
+  - `transfer-learning-basics.md` — 域/任务四分法、Ben-David 风险上界三项、可迁移性随层深下降、负迁移的检测（随机标签负对照）
+  - `finetuning-strategies.md` — 线性探针 / 部分微调 / 全参微调的取舍、差分学习率 $\gamma^{L-l}$、L2-SP、BN 统计量的隐形陷阱
+  - `domain-adaptation.md` — 协变量偏移 / 标签偏移 / 概念漂移、重要性加权与 ESS、MMD 的中位数带宽、CORAL 的 whiten-recolor 闭式解
+  - `domain-adversarial.md` — DANN 的 min-max 目标、GRL 的一行实现、$\lambda$ 爬升与特征坍塌的判别、条件对齐变体
+  - `few-shot-learning.md` — 原型网络的负距离 softmax、MAML 的二阶目标与 FOMAML 近似、episodic 训练为何必须与测试一致
+- **标准伪代码**（`pseudocode/transfer-learning/`）：`transfer_pipeline` / `finetune_strategies` / `domain_adaptation` / `dann` / `few_shot`
+- **零依赖实战**（`code/05-transfer-learning/`，纯 NumPy）：
+  - `finetune_vs_linear_probe.py` — 四种策略 + 随机标签负对照，扫描 16/24/40/80 条目标样本（40 条时 0.609 → 0.726）
+  - `domain_shift_demo.py` — 三种偏移场景 × 五种方法 + oracle 上界，暴露「CORAL 把 MMD² 压到 0 却修不好分类」
+  - `dann_from_scratch.py` — 手写 GRL，捷径维度梯度占比 76% → 46%，目标域 0.269 → 0.417
+  - `prototypical_network.py` — episodic 训练原型网络，1-shot 0.275 → 0.476
+  - `maml_from_scratch.py` — FOMAML vs 多任务预训练 vs 随机初始化（5 步适配后 MSE 1.73 / 3.99 / 3.86）
+- **测试**：新增 `tests/test_transfer_learning.py`（32 项，含 MLP / 原型损失 / MAML 三处梯度对中心差分校验），全仓 179 → **211 passed**
+- **CI**：冒烟脚本从 18 个扩到 23 个
+- README 模块进度表（📅 → ✅）、测试说明同步更新
 
 ---
 

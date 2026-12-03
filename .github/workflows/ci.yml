@@ -56,6 +56,11 @@ jobs:
           python code/04-pretrain-finetune/lora_from_scratch.py
           python code/04-pretrain-finetune/qlora_quantization_demo.py
           python code/04-pretrain-finetune/sft_loss_masking_demo.py
+          python code/05-transfer-learning/finetune_vs_linear_probe.py
+          python code/05-transfer-learning/domain_shift_demo.py
+          python code/05-transfer-learning/dann_from_scratch.py
+          python code/05-transfer-learning/prototypical_network.py
+          python code/05-transfer-learning/maml_from_scratch.py
           python code/06-rag/mini_rag_from_scratch.py
           python code/07-agent/mini_agent_from_scratch.py
           python code/07-agent/plan_and_reflect_demo.py
