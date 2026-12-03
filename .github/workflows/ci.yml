@@ -26,7 +26,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-base.txt
           # 锁定 black/isort 版本，使其格式化规则与本地一致（避免新版 black 规则变更导致 CI lint 失败）
-          pip install "black==24.4.2" "isort==5.13.2" "ruff==0.6.9" "pytest>=7"
+          pip install "black==24.4.2" "isort==5.13.2" "ruff==0.6.9" "pytest>=7" "pytest-cov>=4"
 
       - name: Check format (black)
         run: black --check .
@@ -76,4 +76,6 @@ jobs:
           python code/08-multi-agent/debate_consensus_demo.py
 
       - name: Run pytest suite
-        run: pytest -q
+        # 阈值取得比本地实测（70%）低，因为 CI 只装 base 依赖，
+        # 依赖 torch/transformers 的脚本无法 import 会被计为未覆盖
+        run: pytest -q --cov=code --cov-report=term-missing --cov-fail-under=60
