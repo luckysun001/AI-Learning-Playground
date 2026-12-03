@@ -11,10 +11,24 @@
 
 ## [未发布]
 
-数学基础 & Python 编程模块仍在建设中（2/4 完成），欢迎参与贡献：
+数学基础 & Python 编程模块仍在建设中（3/4 完成），欢迎参与贡献：
 
-- 梯度与凸性
 - Python 工程化
+
+---
+
+## 2026-12-03 · 数学基础（梯度与凸性）
+
+### 新增 · 梯度与凸性（🚧 2/4 → 3/4）
+
+- `docs/fundamentals/gradient-and-convexity.md`：导数/梯度/Jacobian/Hessian 的四个形状、方向导数与最速下降、链式法则与反向传播的 $\Theta(n)$ 优势、二阶泰勒与主曲率、凸性的三个等价刻画、驻点分类与**二阶条件的局限**（$x^3$ 在 0 处）、高维鞍点的 $2^{-n}$ 论证、梯度消失的连乘模型。
+- `docs/fundamentals/optimization-dynamics.md`：二次函数上收敛率的**精确闭式解** $\rho=(\kappa-1)/(\kappa+1)$、临界步长 $2/L$ 的相变现象、$\kappa\log(1/\varepsilon)$ 的迭代复杂度、动量把 $\kappa$ 换成 $\sqrt\kappa$、Newton 的二次收敛与负曲率区的灾难、阻尼 + Armijo 线搜索、SGD 稳态方差 $\propto1/\lambda$。
+- `pseudocode/fundamentals/gradient-convexity.md`：数值微分的最优步长、Jacobian/Hessian 构造、方向导数、三判据凸性检验、驻点分类、梯度尺度连乘。
+- `pseudocode/fundamentals/optimization.md`：GD / 重球动量 / Newton / 阻尼 Newton / Armijo 回溯 / SGD 稳态，附各方法的复杂度与收敛率。
+- `code/00-fundamentals/gradient_convexity_demo.py`（六段实验，纯 NumPy）：数值微分步长扫描（U 形曲线）、方向导数与随机方向统计、Jacobian/Hessian 与主曲率、凸性三判据（含采样检出率对照）、高维鞍点概率、梯度消失 vs ReLU+He。
+- `code/00-fundamentals/optimization_dynamics_demo.py`（六段实验，纯 NumPy）：收敛率 vs 两个理论界、临界步长扫描、条件数与步数、动量加速、Newton 二次收敛 + 双井势上的爆炸与阻尼线搜索、SGD 稳态噪声。
+- `tests/test_gradient_convexity.py`：53 项等式级测试（差分收敛阶、梯度投影极值、Hessian 对称性与主曲率、凸性判据一致性、鞍点比例、收敛率、临界步长行为、Newton 二次收敛、线搜索下降性、稳态方差）。
+- 全仓测试 294 → **347 项**；CI 冒烟脚本 27 → 29 个。
 
 ---
 

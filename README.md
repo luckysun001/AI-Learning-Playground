@@ -18,7 +18,7 @@
 
 | 模块 | 目录 | 状态 |
 |---|---|---|
-| 数学基础 & Python 编程 | `docs/fundamentals/` · `code/00-fundamentals/` | 🚧 进行中（矩阵与特征分解 ✅ / 概率与信息论 ✅，NumPy 实现） |
+| 数学基础 & Python 编程 | `docs/fundamentals/` · `code/00-fundamentals/` | 🚧 进行中（矩阵与特征分解 ✅ / 概率与信息论 ✅ / 梯度与凸性 ✅，NumPy 实现） |
 | 传统机器学习 | `docs/traditional-ml/` · `code/01-traditional-ml/` | ✅ 已完成 |
 | 深度学习基础 | `docs/deep-learning/` · `code/02-deep-learning/` | ✅ 已完成（反向传播 / CNN / RNN / 优化器 / 正则化，NumPy 手写） |
 | Transformer 架构 | `docs/transformer/` · `code/03-transformer/` | ✅ 已完成（自注意力 / 多头 / 位置编码） |
@@ -109,7 +109,7 @@ python linear_regression_gd.py
 
 ## 🧪 测试
 
-仓库为 `code/` 下的「从零实现」算法提供了 pytest 基线测试（共 294 项），覆盖数学基础（SVD / 特征分解 / 低秩近似 / 条件数 / PCA / 白化 / 熵与交叉熵 / 贝叶斯共轭 / 平滑 / 偏差-方差），
+仓库为 `code/` 下的「从零实现」算法提供了 pytest 基线测试（共 347 项），覆盖数学基础（SVD / 特征分解 / 低秩近似 / 条件数 / PCA / 白化 / 熵与交叉熵 / 贝叶斯共轭 / 平滑 / 偏差-方差 / 差分收敛阶 / 凸性判据 / 收敛率 / Newton 二次收敛），
 线性回归 / 逻辑回归 / 决策树（CART）/ K-Means / WOE-IV / 客户流失特征工程，深度学习基础（反向传播 / CNN / RNN / 优化器 / 正则化），
 Transformer（自注意力 / 多头 / 位置编码），预训练与微调（MLM 掩码策略 / Scaling Law 拟合 / LoRA 梯度 / NF4 量化 / SFT 损失掩码），
 迁移学习（微调策略 / MMD·CORAL 对齐 / 梯度反转 / 原型网络 / MAML），
