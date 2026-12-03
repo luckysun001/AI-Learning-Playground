@@ -11,9 +11,40 @@
 
 ## [未发布]
 
-数学基础 & Python 编程模块仍在建设中（3/4 完成），欢迎参与贡献：
+九个模块已全部完成，暂无在建模块。欢迎通过 Issue 提建议或贡献新模块。
 
-- Python 工程化
+---
+
+## 2026-12-03 · 数学基础（Python 工程化）
+
+### 新增 · Python 工程化（🚧 3/4 → 4/4，模块收尾）
+
+- `docs/fundamentals/python-vectorization-and-floating-point.md`：三笔独立的账（解释器 / 内存 / 浮点）、加速比 $S(n)\to c_{\text{loop}}/c_{\text{elem}}$ 与拐点、roofline 与缓存边界、ndarray 的四元组与视图判定、广播的 $n^2$ 内存、前向误差界 $(n-1)\varepsilon\sum|a_k|$、pairwise 与 Kahan 的误差界、非结合性导致的末位漂移。
+- `docs/fundamentals/python-testing-and-reproducibility.md`：测试失败的三类方式、`assert_allclose` 判据的几何意义、**`rtol` 精确等于灵敏度下限**、float32 的 $\varepsilon$ 与默认容差的冲突、结合律反例、`SeedSequence` 的熵池与 `spawn` 独立性、`Protocol` 的结构化标注、可复现性的操作化定义、实验记录的 code+env。
+- `pseudocode/fundamentals/vectorization.md`：向量化决策、避免 $O(n^2)$ 累积拼接、视图/拷贝判定、广播内存预算、Kahan 补偿求和，附复杂度与误差备忘表。
+- `pseudocode/fundamentals/testing-reproducibility.md`：浮点比较的判据、容差选取规则、随机流的三种写法、结构化标注、可复现检查、实验记录模板，附容差速查表。
+- `code/00-fundamentals/python_engineering_demo.py`（六段实验，纯 NumPy）：向量化加速比曲线（含缓存回落）、`append` 的 $O(n^2)$、视图/拷贝判定表与别名坑、广播内存与 2 倍有序对、累加顺序对照、向量化改变末位。
+- `code/00-fundamentals/testing_reproducibility_demo.py`（六段实验，纯 NumPy + 标准库）：`assert_allclose` 判据与临界 `atol`、结合律反例、`rtol` 扫描与二分临界值、种子顺序敏感与全局污染、`spawn` 子流、`Protocol` 鸭子类型、可复现性自动检查。
+- `tests/test_python_engineering.py`：46 项等式级测试（拷贝量闭式解、视图/拷贝边界、广播 2 倍关系、升序 vs 降序、pairwise 上界、临界 `rtol` $=\delta$、种子性质、协议满足性、可复现性）。
+- 全仓测试 347 → **393 项**；CI 冒烟脚本 29 → 31 个。
+
+### 变更
+
+- `docs/fundamentals/README.md`：状态改为 ✅ 完成（4/4），文档索引补两行，学习路径补两条，实战表补两个脚本，误区速查补 13 条。
+- `code/00-fundamentals/README.md`：脚本表扩到 8 个，运行方式与耗时补齐，「反直觉结果」补 14 条实测数字，测试说明改为四个文件 182 项。
+- 根 `README.md`：模块概览标记为 ✅ 已完成，测试总数更新为 393。
+
+### 实测结论（非杜撰，均可在脚本中复现）
+
+- 向量化加速比：$n=10$ 时 2.8×（固定开销 $0.8\ \mu s$ ≈ 4 次循环），$n=10^4$ 时 653×，$n=10^5$ 回落 205×（1.5 MB 超出 L2）。循环恒定 180 ns/元素，向量化最低 0.27 ns/元素。
+- `append` 拷贝量：$n=2000$ 实测 2 001 000 个元素，闭式解 $n(n+1)/2$ 完全吻合；$n=4000$ 时耗时 12.6 ms vs 预分配 0.3 ms（37.8 倍）。
+- 广播内存：$n=10^4$ 为 763 MB，$n=10^5$ 为 76 293.9 MB；广播值 18 055 594.115 精确是排序秩次公式（9 027 797.058）的 2 倍。
+- 累加顺序（float32，$n=2\times10^4$）：升序 $1.47\times10^{-6}$、原始 $1.86\times10^{-5}$、降序 $4.01\times10^{-5}$（差 27 倍）、`np.sum` $3.32\times10^{-9}$、`fsum` 精确。
+- 灾难性丢失：float32 下 $10^8$ 后跟 200 万个 1，顺序累加得 $10^8$（误差 2.0%），`np.sum` 得 101 999 984（$1.5\times10^{-7}$）。
+- 末位漂移：float32 $n=2\times10^5$ 时循环与 `np.dot` 相对差 $1.5\times10^{-5}$；float64 为 $2.4\times10^{-15}$，均不逐位相等。
+- 容差临界值：注入 $\delta$ 后二分得到的 critical `rtol`/$\delta=1.0000$（$\delta$ 跨 $10^{-1}\sim10^{-9}$）。
+- 结合律反例：$(10^{16}-10^{16})+1=1.0$ 而 $10^{16}+(-10^{16}+1)=0.0$。
+- 种子性质：同 seed 两次逐位相同；中间多抽一次则整体左移；`spawn(4)` 后再 `spawn(6)`，前 4 条子流逐位不变。
 
 ---
 

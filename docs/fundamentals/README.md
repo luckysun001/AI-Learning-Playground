@@ -1,6 +1,6 @@
 # 数学基础 & Python 编程
 
-> 状态：🚧 进行中（3/4 已完成：矩阵与特征分解、概率与信息论、梯度与凸性）
+> 状态：✅ 已完成（4/4：矩阵与特征分解、概率与信息论、梯度与凸性、Python 工程化）
 
 本模块不是「算法」，而是后面所有模块的**前置工具**。它的作用是：当你在 Transformer 里看到 $QK^\top/\sqrt{d}$、在 LoRA 里看到 $\Delta W=BA$、在域适应里看到 $C^{-1/2}$ 时，知道这些符号背后在做什么，以及数值上会在哪里翻车。
 
@@ -11,7 +11,7 @@
 | 1 | 矩阵与特征分解 | ✅ | 谱分解 / SVD / 低秩近似 / 条件数，PCA 与 LoRA 的数学基础 |
 | 2 | 概率与信息论 | ✅ | 分布、期望与方差、贝叶斯、交叉熵与 KL 散度 |
 | 3 | 梯度与凸性 | ✅ | 方向导数、Jacobian / Hessian、链式法则、凸性判据、鞍点、收敛率 |
-| 4 | Python 工程化 | 📅 | NumPy 向量化、类型标注、测试与可复现性 |
+| 4 | Python 工程化 | ✅ | NumPy 向量化、内存布局与视图、浮点累加误差、断言容差、随机种子与可复现性 |
 
 ## 文档索引
 
@@ -22,6 +22,8 @@
 | [`information-theory.md`](information-theory.md) | 训练 loss 到底在优化什么？为什么 loss 降不到 0？ | 交叉熵 = 熵 + KL，熵是数据固有、KL 才是模型代价；有限样本让交叉熵虚高 $(K-1)/2n$；标签平滑的最优损失 $=H(q^*)\ne0$；KL 两个方向给出定性不同的解 |
 | [`gradient-and-convexity.md`](gradient-and-convexity.md) | 梯度、Jacobian、Hessian 各管什么？为什么「凸」这么重要？ | 梯度给方向、Hessian 给形状；方向导数最大值为 $\|\nabla f\|$；二阶条件在退化点不充分（$x^3$ 在 0 处）；高维驻点全正定的概率 $\approx2^{-n}$，鞍点才是主要障碍；梯度消失是 $(1/4)^L$ 的连乘 |
 | [`optimization-dynamics.md`](optimization-dynamics.md) | 学习率能设多大？为什么病态问题训不动？ | 收敛因子精确为 $(\kappa-1)/(\kappa+1)$（实测误差 <0.2%）；上限 $2/L$ 是相变不是渐变；步数 $\approx\kappa\log(1/\varepsilon)$，$\kappa$ 翻 10 倍步数也翻 10 倍；动量把 $\kappa$ 换成 $\sqrt\kappa$；Newton 二次收敛但负曲率区会把步长放大成灾难；SGD 稳态方差 $\propto1/\lambda$ |
+| [`python-vectorization-and-floating-point.md`](python-vectorization-and-floating-point.md) | 向量化到底快多少？浮点误差从哪来？ | 加速比 $\to c_{\text{loop}}/c_{\text{elem}}$，$n<10$ 时几乎为零、缓存边界处回落；`np.append` 在循环里是 $O(n^2)$（拷贝量 $n(n+1)/2$）；切片/转置/reshape 是视图、花式索引/`astype` 是拷贝；累加顺序能差 27 倍，pairwise 再好 3 个数量级；向量化会改变末位，所以测试必须有容差 |
+| [`python-testing-and-reproducibility.md`](python-testing-and-reproducibility.md) | 容差该设多少？随机种子怎么管？ | 判据是 $\|\text{actual}-\text{desired}\|\le\text{atol}+\text{rtol}\|\text{desired}\|$；**`rtol` 精确等于灵敏度下限**（临界值/δ=1.0000）；float32 的 $\varepsilon$ 已大于默认 `rtol`；浮点加法不满足结合律（$10^{16}-10^{16}+1$ 差 1.0）；`SeedSequence.spawn` 的子流与 spawn 数量无关，`seed+i` 没有独立性保证 |
 
 每篇遵循 [`../traditional-ml/_template.md`](../traditional-ml/_template.md) 六段模板。
 
@@ -33,7 +35,9 @@
 4. 然后读 `probability-and-bayes` §2.3~§2.4：把「平滑」「正则化」「先验」认成同一件事，能省掉很多「调参玄学」；
 5. 接着读 `gradient-and-convexity` §2.4~§2.6：凸性三判据、二阶条件的局限、高维鞍点——这三条决定了你对「训练卡住」的解释是否正确；
 6. 最后读 `optimization-dynamics` §2.1~§2.2：把「学习率上限」从经验变成 $2/L$，再回头看任何一篇论文里的 lr 设置，都能估出它对应多大的曲率；
-7. 后面读 PCA / 域适应 / LoRA 时回到第一篇 §2.3 与 §2.6，读蒸馏 / 标签平滑 / VAE 时回到第三篇 §2.4~§2.5。
+7. 读 `python-vectorization-and-floating-point` §2.1~§2.4：先弄清「加速比不是常数」「误差正比于 $n\varepsilon$」这两件事，再看自己写的任何 `for` 循环；
+8. 读 `python-testing-and-reproducibility` §2.1~§2.2：把「容差」从格式参数变成误差预算——这一步会立刻暴露仓库里那些「太松所以一直绿」的测试；
+9. 后面读 PCA / 域适应 / LoRA 时回到第一篇 §2.3 与 §2.6，读蒸馏 / 标签平滑 / VAE 时回到第三篇 §2.4~§2.5。
 
 ## 实战代码
 
@@ -45,6 +49,8 @@
 | [`bayes_estimation_demo.py`](../../code/00-fundamentals/bayes_estimation_demo.py) | 共轭更新、先验强度、加性平滑、偏差-方差、蒙特卡洛收敛率、概率下溢 | ✅ NumPy |
 | [`gradient_convexity_demo.py`](../../code/00-fundamentals/gradient_convexity_demo.py) | 数值微分步长扫描、方向导数与最速下降、Jacobian/Hessian 主曲率、凸性三判据、高维鞍点概率、梯度消失 | ✅ NumPy |
 | [`optimization_dynamics_demo.py`](../../code/00-fundamentals/optimization_dynamics_demo.py) | 收敛率闭式解、临界步长 2/L、条件数与步数、动量、Newton 与阻尼线搜索、SGD 稳态噪声 | ✅ NumPy |
+| [`python_engineering_demo.py`](../../code/00-fundamentals/python_engineering_demo.py) | 向量化加速比曲线、append 的 $O(n^2)$、视图/拷贝判定、广播内存、累加顺序、向量化改变末位 | ✅ NumPy |
+| [`testing_reproducibility_demo.py`](../../code/00-fundamentals/testing_reproducibility_demo.py) | `assert_allclose` 判据、结合律反例、rtol 扫描、种子污染与 spawn、Protocol、可复现检查 | ✅ NumPy |
 
 ## 常见误区速查
 
@@ -74,3 +80,15 @@
 - ❌ 「Newton 法总是更好」→ 二次收敛是真的，但每步 $O(n^3)$；且负曲率区 $H^{-1}g$ 会把步长放大成灾难（实测 $f$ 从 $-0.15$ 到 $+198$）。
 - ❌ 「加阻尼就不用线搜索」→ 阻尼只保证方向下降，步长仍可能过大；$\lambda=0.1$ 时整步把 $f$ 从 $-0.15$ 推到 $+10.2$。
 - ❌ 「减小学习率等于减小噪声」→ SGD 稳态方差 $\propto\sigma^2/2\lambda$，$\eta$ 在分子分母里约掉了；改噪声要改 batch size 或梯度噪声尺度。
+- ❌ 「向量化就是快几百倍」→ 加速比 $n<10$ 时几乎为零（固定开销），缓存边界处还会回落；它省的是解释器开销，不是复杂度。
+- ❌ 「切片会返回新数组」→ 基本切片 / 转置 / reshape / ravel 都是视图，改它就是改原数组；花式索引、布尔索引、`astype`、`flatten` 才是拷贝。
+- ❌ 「`ravel` 和 `flatten` 一样」→ 前者尽量返回视图，后者永远拷贝。差一个字母，差一次全量内存分配。
+- ❌ 「广播是语法糖」→ $(n,1)$ 与 $(1,n)$ 运算会真的分配 $n^2$ 个元素；$n=10^5$ 时要 76 GB。
+- ❌ 「循环里 `append` 只是慢一点」→ 它是 $O(n^2)$：拷贝量严格等于 $n(n+1)/2$，$n=2000$ 就已拷贝 200 万次元素。
+- ❌ 「浮点误差是精度不够」→ 是顺序问题。同一批数换个相加顺序误差差 27 倍；`np.sum` 的 pairwise 比任何单一顺序好 3 个数量级。
+- ❌ 「float32 和 float64 只是精度差一点」→ 在 $10^8$ 附近 float32 的 ulp 是 8，加 1 连一位都动不了；这不是精度，是信息丢失。
+- ❌ 「测试里 `rtol=1e-2` 比较宽松」→ 它精确等于「1% 以内的实现错误算对」；临界 rtol 与注入偏差的比值是 1.0000。
+- ❌ 「比较接近 0 的量用默认参数就行」→ 默认 `atol=0`，相对容差在 $d\to0$ 时失效；$10^{-20}$ vs $0$ 必然 FAIL。
+- ❌ 「固定了随机种子就可复现」→ 抽样是流式的：中间多一次调用，后面全部错位；还要固定代码版本、库版本、线程数。
+- ❌ 「并行实验用 `seed+i` 就行」→ 相邻种子没有独立性保证，而且加一个 worker 就会改变已有子流的含义；应该用 `SeedSequence.spawn`。
+- ❌ 「类型标注写成 `np.ndarray` 更明确」→ 它把 `torch.Tensor`、稀疏矩阵等运行时完全可用的对象排除在外；应该用 `Protocol` 描述需要的能力。

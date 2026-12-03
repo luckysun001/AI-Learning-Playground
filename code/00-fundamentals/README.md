@@ -1,6 +1,6 @@
 # 数学基础 · 实战代码
 
-> 状态：🚧 进行中（矩阵与特征分解 ✅ / 概率与信息论 ✅ / 梯度与凸性 ✅，6 个纯 NumPy 脚本 + 136 项测试，零 API Key）
+> 状态：✅ 已完成（8 个纯 NumPy 脚本 + 182 项测试，零 API Key）
 
 ## 脚本一览
 
@@ -12,6 +12,8 @@
 | [`bayes_estimation_demo.py`](bayes_estimation_demo.py) | 共轭更新 / 先验强度 / 加性平滑 / 偏差-方差 / 蒙特卡洛 / 下溢 | 词表 1000 时最优 $k\approx0.02$，add-1 让困惑度劣化 71%；收缩最优 $\lambda^*=1$ |
 | [`gradient_convexity_demo.py`](gradient_convexity_demo.py) | 数值微分步长 / 方向导数 / Jacobian·Hessian 主曲率 / 凸性三判据 / 高维鞍点 / 梯度消失 | 中心差最优 $h=10^{-5}$（误差 $1.9\times10^{-11}$）；$n=64$ 时 1000 次随机驻点无一正定；sigmoid 20 层梯度比 $2.3\times10^{-12}$ |
 | [`optimization_dynamics_demo.py`](optimization_dynamics_demo.py) | 收敛率 / 临界步长 / 条件数 / 动量 / Newton 与阻尼 / SGD 噪声 | 收敛率实测 0.9900 对理论 0.9900；$c=2.0$ 原地振荡、$2.01$ 发散；动量 80 步 vs GD 690 步；$\lambda=0$ 的 Newton 让 $f$ 从 $-0.15$ 到 $+198$ |
+| [`python_engineering_demo.py`](python_engineering_demo.py) | 向量化加速比曲线 / append 的 $O(n^2)$ / 视图与拷贝 / 广播内存 / 累加顺序 / 向量化改变末位 | 每元素循环 180 ns vs 向量化 0.27 ns；$n=2000$ 的 append 拷贝 2,001,000 次 $=n(n+1)/2$；升序 vs 降序误差差 27 倍；$1e8+2\times10^6$ 个 1 顺序累加全丢（误差 2.0%） |
+| [`testing_reproducibility_demo.py`](testing_reproducibility_demo.py) | allclose 判据 / 结合律反例 / rtol 扫描 / 种子污染与 spawn / Protocol / 可复现检查 | 临界 rtol 与注入 $\delta$ 的比值 1.0000；$10^{16}-10^{16}+1$ 左边 1.0 右边 0.0；float32 求和相对差 $1.35\times10^{-7}$ > 默认 rtol |
 
 ## 运行方式
 
@@ -23,6 +25,8 @@ python information_theory_demo.py     # 约 0.5 秒
 python bayes_estimation_demo.py       # 约 1.5 秒
 python gradient_convexity_demo.py     # 约 2.5 秒
 python optimization_dynamics_demo.py  # 约 2.5 秒
+python python_engineering_demo.py     # 约 3 秒（含计时，绝对值随机器变化）
+python testing_reproducibility_demo.py  # 约 1.8 秒
 ```
 
 只依赖 NumPy，无需 GPU、无需网络。也可以从仓库根目录直接跑：
@@ -67,8 +71,26 @@ python optimization_dynamics_demo.py  # 约 2.5 秒
 25. **阻尼保不住步长，必须加线搜索** —— $\lambda=0.1$ 时方向已下降（有效曲率 $+0.18$），但整步仍把 $f$ 推到 $+10.2188$；回溯到 $t=0.25$ 才得到 $-0.2298$。
 26. **SGD 稳态方差 $\propto1/\lambda$，且 $\eta$ 被约掉** —— $\mathrm{Var}=\sigma^2/(2\lambda-\eta\lambda^2)$，$\lambda$ 从 1 到 100 方差掉两个数量级（实测比 102，理论 95）。这是「SGD 偏好平坦极小」的机制。
 
+### Python 工程化
+
+27. **向量化的加速比不是常数** —— $n=10$ 时只有 2.8 倍（固定开销 $0.8\ \mu\text{s}$ 相当于跑 4 次循环），$n=10^4$ 时 653 倍，$n=10^5$ 掉回 205 倍（1.5 MB 超出 L2，受带宽限制）。循环每元素耗时恒定 180 ns，向量化从 90 ns 降到 0.27 ns——**两者之比就是加速比的全部来源**。
+28. **`np.append` 在循环里是 $O(n^2)$，拷贝量有闭式解** —— 第 $k$ 次追加拷贝 $k$ 个元素，总计 $n(n+1)/2$。$n=2000$ 实测 2 001 000 个元素，与公式完全吻合；预分配只需 2000 个，比值 $(n+1)/2=1000$。$n=4000$ 时耗时差 37.8 倍。
+29. **「看起来像切片」的操作可能是拷贝** —— 切片 / 转置 / `reshape` / `ravel` 是视图；`flatten` / `copy` / `astype` / 布尔索引 / 花式索引是拷贝。`ravel` 与 `flatten` 只差几个字母，一个是零拷贝一个是全量分配。
+30. **改视图就是改原数组** —— `batch = raw[:5]; batch *= 0` 之后 `raw` 的前 5 个元素变成 0。这不是边界情况，是默认行为。隔离方式：`.copy()` 或 `.view().setflags(write=False)`（后者零拷贝且误写立刻报错）。
+31. **广播会真的分配 $n^2$ 内存** —— $(n,1)-(1,n)$ 的输出形状是 $(n,n)$：$n=10^4$ 要 763 MB，$n=10^5$ 要 **76.3 GB**。而且它把有序对算了两遍——实测广播值 18 055 594.115 精确是排序秩次公式（9 027 797.058）的 2 倍。
+32. **累加顺序能差 27 倍** —— float32、$n=2\times10^4$：升序（小→大）$1.47\times10^{-6}$，降序（大→小）$4.01\times10^{-5}$。小值先攒成大值，不会被大值吃掉。`np.sum` 的 pairwise 是 $3.32\times10^{-9}$，比任何单一顺序好 3 个数量级。
+33. **float32 在 $10^8$ 附近加 1 完全无效** —— ulp $=8$，顺序累加 200 万个 1 得到 $1.0\times10^8$（真值 $1.02\times10^8$，误差 **2.0%**），`np.sum` 却是 $1.01999984\times10^8$（$1.5\times10^{-7}$）。这是「bf16 存、fp32 累加」的数学依据。
+34. **向量化会改变最后几位** —— float32、$n=2\times10^5$ 的循环求和与 `np.dot` 相对差 $1.5\times10^{-5}$；float64 差 $2.4\times10^{-15}$，小 8 个数量级但**依然不逐位相等**。所以测试必须有容差，而「逐位相等」反过来成了「走了同一条路径」的证据。
+35. **`rtol` 精确等于测试的灵敏度下限** —— 注入相对偏差 $\delta$ 后，让 `assert_allclose` 刚好通过的临界 `rtol` 就是 $\delta$（实测比值 1.0000，$\delta$ 跨 $10^{-1}\sim10^{-9}$）。所以 `rtol=1e-2` 的断言 = 声明「1% 以内的错算对」。
+36. **默认 `atol=0` 让「应为 0」的比较全部失败** —— $10^{-20}$ vs $0$ 在默认参数下 FAIL；$10^{-9}$ vs $10^{-8}$ 也 FAIL（超出容差 $9\times10^6$ 倍）。同样 $10^{-9}$ 的绝对扰动，desired 从 1 降到 $10^{-8}$，相对误差从 $10^{-9}$ 涨到 $10^{-1}$。
+37. **float32 的 $\varepsilon$ 已经大于默认 `rtol`** —— $\varepsilon_{32}=1.19\times10^{-7}$ vs `rtol=1e-7`。1000 个正态样本的 float32 求和与 float64 参考相对差 $1.35\times10^{-7}$，用默认参数必然红。这不是实现错，是容差选错。
+38. **浮点加法不满足结合律，差 1.0 不是差末位** —— $(10^{16}-10^{16})+1=1.0$，而 $10^{16}+(-10^{16}+1)=0.0$。因为 $10^{16}$ 的 ulp 是 2，先算右边的括号就把 1 丢了。
+39. **抽样是流式的：多加一次调用，后面全部错位** —— `default_rng(0).normal(size=4)` 得 `[0.1257, -0.1321, 0.6404, 0.1049]`；中间多抽一个数后同一位置变成 `[-0.1321, 0.6404, 0.1049, -0.5357]`，整体左移。这就是「加一行数据增强结果全变」的机制。
+40. **`SeedSequence.spawn` 的子流与 spawn 数量无关** —— `spawn(4)` 得 4 条子流；再 `spawn(6)` 取前 4 条，逐位不变，且 4 条彼此不同。`seed+i` 两者都不保证——这是并行实验不可复现的常见根因。
+
 ## 目录约定
 
 - 所有脚本自带 `main()`，可直接运行并打印结论；
-- 关键中间量（奇异值、特征向量、条件数、解释方差、后验分位数、困惑度）都以函数形式暴露，便于测试直接调用；
-- 测试分三个文件：`tests/test_fundamentals.py`（线性代数，41 项）、`tests/test_probability.py`（概率与信息论，42 项）、`tests/test_gradient_convexity.py`（梯度与凸性 + 优化动力学，53 项）。重点校验的是脚本里用到的**等式与极值性质**（Eckart-Young、$\kappa(X^\top X)=\kappa(X)^2$、重建误差闭式解、$H(p,q)=H(p)+D(p\Vert q)$、标签平滑的闭式最优解、共轭后验、$\lambda^*=\sigma^2/\theta^2$、差分的收敛阶、$\rho=(\kappa-1)/(\kappa+1)$、Newton 的二次收敛），而不只是「函数不报错」。
+- 关键中间量（奇异值、特征向量、条件数、解释方差、后验分位数、困惑度、拷贝量、临界容差）都以函数形式暴露，便于测试直接调用；
+- 计时只在脚本里打印、**不在测试里断言**——耗时不可移植，测试只校验「两种写法结果一致」与「比值方向」；
+- 测试分四个文件：`tests/test_fundamentals.py`（线性代数，41 项）、`tests/test_probability.py`（概率与信息论，42 项）、`tests/test_gradient_convexity.py`（梯度与凸性 + 优化动力学，53 项）、`tests/test_python_engineering.py`（Python 工程化，46 项）。重点校验的是脚本里用到的**等式与极值性质**（Eckart-Young、$\kappa(X^\top X)=\kappa(X)^2$、重建误差闭式解、$H(p,q)=H(p)+D(p\Vert q)$、标签平滑的闭式最优解、共轭后验、$\lambda^*=\sigma^2/\theta^2$、差分的收敛阶、$\rho=(\kappa-1)/(\kappa+1)$、Newton 的二次收敛、拷贝量 $n(n+1)/2$、临界 `rtol` $=\delta$），而不只是「函数不报错」。
