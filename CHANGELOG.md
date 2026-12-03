@@ -14,8 +14,30 @@
 以下模块仍在建设中，欢迎参与贡献：
 
 - 数学基础 & Python 编程
-- 预训练与微调
 - 迁移学习
+
+---
+
+## 2026-12-03 · 预训练与微调
+
+### 新增 · 预训练与微调模块完成（📅 规划中 → ✅ 已完成）
+
+- **原理文档**（`docs/pretrain-finetune/`）：
+  - `pretraining-objectives.md` — CLM 与 MLM 的目标函数、80/10/10 的两个理由、条件独立假设、PPL 与 bits/token（含 BPB 跨模型口径）
+  - `data-and-scaling.md` — $C\approx6ND$ 心算、Chinchilla 形式与最优配比、数据重复的收益衰减、温度采样配比
+  - `full-finetuning.md` — 16 B/param 的显存构成、灾难性遗忘的度量、分层学习率
+  - `parameter-efficient.md` — LoRA 的 $\alpha/r$ 缩放与零初始化、内在维度假说、QLoRA 的 NF4/双重量化/paged optimizer
+  - `instruction-tuning.md` — 为什么必须 mask prompt、packing 与块对角掩码、LIMA 的表层对齐假设、DPO 公式
+- **标准伪代码**（`pseudocode/pretrain-finetune/`）：`mlm_pretraining`、`data_pipeline`、`full_finetune`、`lora`、`qlora_quantization`、`sft_masking`
+- **NumPy 实战**（`code/04-pretrain-finetune/`，5 个脚本，零 GPU / 零 API Key / 零框架依赖）：
+  - `mlm_pretrain_demo.py` — 掩码策略对照，暴露「输入=真词」下 77.8% vs 100.0% 的不一致
+  - `scaling_law_fit.py` — 12 个观测点复原 α/β，并校正「20 tokens/param 是公式解」的误传
+  - `lora_from_scratch.py` — 零初始化逐位等价、合并误差 2.66e-15、低秩 vs 满秩增量的成败对照
+  - `qlora_quantization_demo.py` — NF4 格点构造、比 INT4 均匀量化 MSE 低 16.8%、双重量化省 0.373 bit/param
+  - `sft_loss_masking_demo.py` — 指令段 top-1 从 0.0% 到 67.8%，量化「模型学会了生成用户提问」
+- **测试**：新增 `tests/test_pretrain_finetune.py`（38 项，含 LoRA 梯度对数值校验），全仓 141 → 179 passed
+- **CI**：冒烟脚本从 13 个扩到 18 个
+- README 进度表（📅 → ✅，补 `code/` 目录）与测试说明同步更新
 
 ---
 

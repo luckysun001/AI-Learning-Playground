@@ -22,7 +22,7 @@
 | 传统机器学习 | `docs/traditional-ml/` · `code/01-traditional-ml/` | ✅ 已完成 |
 | 深度学习基础 | `docs/deep-learning/` · `code/02-deep-learning/` | ✅ 已完成（反向传播 / CNN / RNN / 优化器 / 正则化，NumPy 手写） |
 | Transformer 架构 | `docs/transformer/` · `code/03-transformer/` | ✅ 已完成（自注意力 / 多头 / 位置编码） |
-| 预训练与微调 | `docs/pretrain-finetune/` | 📅 规划中 |
+| 预训练与微调 | `docs/pretrain-finetune/` · `code/04-pretrain-finetune/` | ✅ 已完成（预训练目标 / 数据与缩放定律 / 全参微调 / LoRA·QLoRA / SFT，NumPy 实现） |
 | 迁移学习 | `docs/transfer-learning/` | 📅 规划中 |
 | RAG 检索增强生成 | `docs/rag/` · `code/06-rag/` | ✅ 已完成（向量检索 / 分块 / 评估，零 Key 实战） |
 | Agent 智能体 | `docs/agent/` · `code/07-agent/` | ✅ 已完成（ReAct / 工具调用 / 规划反思 / 记忆，零 Key 实战） |
@@ -109,11 +109,12 @@ python linear_regression_gd.py
 
 ## 🧪 测试
 
-仓库为 `code/` 下的「从零实现」算法提供了 pytest 基线测试（共 141 项），覆盖线性回归 / 逻辑回归 /
+仓库为 `code/` 下的「从零实现」算法提供了 pytest 基线测试（共 179 项），覆盖线性回归 / 逻辑回归 /
 决策树（CART）/ K-Means / WOE-IV / 客户流失特征工程，深度学习基础（反向传播 / CNN / RNN / 优化器 / 正则化），
-Transformer（自注意力 / 多头 / 位置编码），RAG（分块 / 混合检索 / 评估），
-Agent（ReAct 循环 / 工具调用 / 规划反思 / 记忆），多智能体（黑板 / 流水线 / 中心调度 / 辩论共识），
-以及案例脚本的端到端冒烟。深度学习及之后的五个模块全部零 API Key、确定性可复现。
+Transformer（自注意力 / 多头 / 位置编码），预训练与微调（MLM 掩码策略 / Scaling Law 拟合 / LoRA 梯度 / NF4 量化 / SFT 损失掩码），
+RAG（分块 / 混合检索 / 评估），Agent（ReAct 循环 / 工具调用 / 规划反思 / 记忆），
+多智能体（黑板 / 流水线 / 中心调度 / 辩论共识），以及案例脚本的端到端冒烟。
+深度学习及之后的六个模块全部零 API Key、确定性可复现。
 
 ```bash
 pip install -r requirements-base.txt

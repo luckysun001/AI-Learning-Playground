@@ -29,6 +29,11 @@ TRANSFORMER_DIR = ROOT / "code" / "03-transformer"
 if str(TRANSFORMER_DIR) not in sys.path:
     sys.path.insert(0, str(TRANSFORMER_DIR))
 
+# 预训练与微调模块的实战脚本（numpy 实现，零依赖）
+PRETRAIN_DIR = ROOT / "code" / "04-pretrain-finetune"
+if str(PRETRAIN_DIR) not in sys.path:
+    sys.path.insert(0, str(PRETRAIN_DIR))
+
 # RAG 模块的实战脚本（numpy 实现，零 API Key）
 RAG_DIR = ROOT / "code" / "06-rag"
 if str(RAG_DIR) not in sys.path:
