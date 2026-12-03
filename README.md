@@ -26,7 +26,7 @@
 | 迁移学习 | `docs/transfer-learning/` | 📅 规划中 |
 | RAG 检索增强生成 | `docs/rag/` · `code/06-rag/` | ✅ 已完成（向量检索 / 分块 / 评估，零 Key 实战） |
 | Agent 智能体 | `docs/agent/` · `code/07-agent/` | ✅ 已完成（ReAct / 工具调用 / 规划反思 / 记忆，零 Key 实战） |
-| 多智能体系统 | `docs/multi-agent/` | 📅 规划中 |
+| 多智能体系统 | `docs/multi-agent/` · `code/08-multi-agent/` | ✅ 已完成（协作拓扑 / 角色 / 通信 / 共识，零 Key 实战） |
 
 图例：✅ 已完成 · 🚧 进行中 · 📅 规划中
 
@@ -109,10 +109,11 @@ python linear_regression_gd.py
 
 ## 🧪 测试
 
-仓库为 `code/` 下的「从零实现」算法提供了 pytest 基线测试（共 82 项），覆盖线性回归 / 逻辑回归 /
+仓库为 `code/` 下的「从零实现」算法提供了 pytest 基线测试（共 112 项），覆盖线性回归 / 逻辑回归 /
 决策树（CART）/ K-Means / WOE-IV / 客户流失特征工程，Transformer（自注意力 / 多头 / 位置编码），
-RAG（分块 / 混合检索 / 评估），Agent（ReAct 循环 / 工具调用 / 规划反思 / 记忆），以及案例脚本的端到端冒烟。
-后三个模块的测试全部零 API Key、确定性可复现。
+RAG（分块 / 混合检索 / 评估），Agent（ReAct 循环 / 工具调用 / 规划反思 / 记忆），
+多智能体（黑板 / 流水线 / 中心调度 / 辩论共识），以及案例脚本的端到端冒烟。
+后四个模块的测试全部零 API Key、确定性可复现。
 
 ```bash
 pip install -r requirements-base.txt

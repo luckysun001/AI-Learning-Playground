@@ -17,7 +17,25 @@
 - 深度学习基础（CNN / RNN / 优化器 / 正则化）
 - 预训练与微调
 - 迁移学习
-- 多智能体系统
+
+---
+
+## 2026-12-03
+
+### 新增 · 多智能体系统模块完成（📅 规划中 → ✅ 已完成）
+
+- **原理文档**（`docs/multi-agent/`）：
+  - `orchestration-patterns.md` — 五种协作拓扑的适用场景与成本结构，信息衰减 $\rho^L$ 的量化解释
+  - `role-design.md` — 职责契约四要素、角色趋同的边际信息增益公式、工具权限最小化
+  - `communication.md` — 消息字段与 `ref` 因果链、只追加黑板、按需投影与上下文预算
+  - `consensus.md` — 加权投票、一致性阈值、独立性假设 $\text{Var}=(1+(k-1)\rho)\sigma^2/k$、`needs_human` 兜底
+- **标准伪代码**（`pseudocode/multi-agent/`）：`orchestration.md`、`message_protocol.md`、`consensus.md`
+- **可运行实战**（`code/08-multi-agent/`，纯标准库、零 API Key）：
+  - `mini_multi_agent.py` — `Blackboard` + `Role` + `Pipeline` + `Orchestrator`，含 `topo_waves`（Kahn 分层，检测缺依赖与成环）
+  - `debate_consensus_demo.py` — `DebatePanel`：独立作答 → 辩论修正 → 置信度加权 → 裁决 → 转人工
+- **测试**：新增 `tests/test_multi_agent.py`（30 项），全仓 82 → **112 passed**
+- **CI**：冒烟步骤扩展到 8 个脚本（新增两个多智能体脚本）
+- README 模块进度表（最后一行补 `code/` 目录）与测试说明、CHANGELOG 同步更新
 
 ---
 

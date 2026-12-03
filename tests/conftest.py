@@ -34,6 +34,11 @@ AGENT_DIR = ROOT / "code" / "07-agent"
 if str(AGENT_DIR) not in sys.path:
     sys.path.insert(0, str(AGENT_DIR))
 
+# 多智能体模块的实战脚本（纯标准库，零 API Key）
+MULTI_AGENT_DIR = ROOT / "code" / "08-multi-agent"
+if str(MULTI_AGENT_DIR) not in sys.path:
+    sys.path.insert(0, str(MULTI_AGENT_DIR))
+
 
 def _install_matplotlib_stub() -> None:
     """注入最小 matplotlib / matplotlib.pyplot 桩（仅当真实包不可用时）。"""
