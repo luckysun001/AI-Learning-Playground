@@ -19,6 +19,11 @@ CODE_DIR = ROOT / "code" / "01-traditional-ml"
 if str(CODE_DIR) not in sys.path:
     sys.path.insert(0, str(CODE_DIR))
 
+# 数学基础模块的实战脚本（numpy 实现，零依赖）
+FUNDAMENTALS_DIR = ROOT / "code" / "00-fundamentals"
+if str(FUNDAMENTALS_DIR) not in sys.path:
+    sys.path.insert(0, str(FUNDAMENTALS_DIR))
+
 # 深度学习模块的实战脚本（numpy 实现，零框架依赖）
 DEEP_LEARNING_DIR = ROOT / "code" / "02-deep-learning"
 if str(DEEP_LEARNING_DIR) not in sys.path:

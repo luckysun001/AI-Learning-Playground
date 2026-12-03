@@ -11,9 +11,32 @@
 
 ## [未发布]
 
-以下模块仍在建设中，欢迎参与贡献：
+数学基础 & Python 编程模块仍在建设中（1/4 完成），欢迎参与贡献：
 
-- 数学基础 & Python 编程
+- 概率与信息论
+- 梯度与凸性
+- Python 工程化
+
+---
+
+## 2026-12-03 · 数学基础（矩阵与特征分解）
+
+### 新增 · 数学基础模块开篇：矩阵与特征分解（📅 规划中 → 🚧 进行中 1/4）
+
+- **原理文档**（`docs/fundamentals/linear-algebra-matrix-decomposition.md`）：
+  - 特征分解的存在条件（旋转矩阵的复特征值、Jordan 块的不可对角化）、谱定理
+  - SVD 的推导与几何含义（单位球 → 椭球，半轴 = 奇异值）、与特征分解的关系 $\sigma_i^2=\lambda_i(A^\top A)$
+  - Eckart-Young 定理及其谱范数证明（子空间维数相交论证）、低秩误差闭式解
+  - 条件数与正规方程的 $\kappa^2$ 问题——**并给出它的真实边界：float64 下不致命，float32 下致命**
+  - 幂迭代的收敛率 $(|\lambda_2|/|\lambda_1|)^k$、Rayleigh 商的二阶收敛及其「骗人」机制
+  - PCA 的三条等价路线、解释方差、白化、Davis-Kahan 稳定性判据 $\delta\gg\sqrt{d/n}$
+- **标准伪代码**（`pseudocode/fundamentals/`）：`matrix_decomposition`（特征分解 / SVD / 截断 / 幂迭代 / deflation / 条件数）、`pca`（三条路线 / 标准化 / 白化 / 选 k）
+- **零依赖实战**（`code/00-fundamentals/`，纯 NumPy）：
+  - `matrix_decomposition_demo.py` — SVD 几何暴力验证、三类矩阵谱对比、幂迭代收敛表、Eckart-Young 最优性对照、条件数与 float32 精度崩塌、LoRA 秩
+  - `pca_from_scratch.py` — 三条 PCA 路线互验、解释方差与重建误差闭式解、标准化陷阱（PC1 解释 99.998%）、主成分跨样本稳定性（各向同性 60.5°±17.9°）、白化与两种各向异性成因
+- **测试**：新增 `tests/test_fundamentals.py`（41 项，钉住 Eckart-Young 等式、$\kappa(X^\top X)=\kappa(X)^2$、重建误差闭式解、白化后协方差为单位阵），全仓 211 → **252 passed**
+- **CI**：冒烟脚本从 23 个扩到 25 个
+- README 模块进度表（📅 → 🚧）、测试说明同步更新
 
 ---
 
