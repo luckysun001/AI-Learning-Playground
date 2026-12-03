@@ -76,6 +76,6 @@ jobs:
           python code/08-multi-agent/debate_consensus_demo.py
 
       - name: Run pytest suite
-        # 阈值取得比本地实测（70%）低，因为 CI 只装 base 依赖，
-        # 依赖 torch/transformers 的脚本无法 import 会被计为未覆盖
-        run: pytest -q --cov=code --cov-report=term-missing --cov-fail-under=60
+        # CI 实测 70.5%，门槛设 65%：留余量给"新增脚本但还没补测试"的正常情况，
+        # 又不至于松到形同虚设
+        run: pytest -q --cov=code --cov-report=term-missing --cov-fail-under=65
