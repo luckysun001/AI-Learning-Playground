@@ -161,6 +161,8 @@ class Role:
         """工具权限隔离：不在本角色白名单里的工具一律拒绝。"""
         if name not in self.tool_names:
             return f"错误：角色 {self.name} 无权调用工具 {name}"
+        if self.tools is None:
+            return f"错误：角色 {self.name} 未挂载工具注册表"
         return self.tools.call(name, args or {})
 
     def handle(self, task: str, context: Sequence[Message] = ()) -> Dict[str, Any]:
@@ -502,9 +504,10 @@ def demo_orchestrator() -> None:
     print(f"  子任务 {len(result.tasks)} 个，失败 {len(result.errors)} 个")
     print(f"  最终答案: {result.answer[:70]}…")
 
-    last = result.board.messages[-1] if result.board and result.board.messages else None
-    if last is not None:
-        print(f"  因果链长度: {len(result.board.trace(last.id))}")
+    board = result.board
+    last = board.messages[-1] if board and board.messages else None
+    if last is not None and board is not None:
+        print(f"  因果链长度: {len(board.trace(last.id))}")
 
 
 if __name__ == "__main__":

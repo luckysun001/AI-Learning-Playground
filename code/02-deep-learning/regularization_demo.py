@@ -123,7 +123,7 @@ def demo() -> None:
 
     print("\n--- Dropout 必须只在训练时开启 ---")
     model = MLP([X_train.shape[1], 32, 2], seed=0)
-    train(model, *splits[:2], epochs=100, lr=0.05, dropout=0.5)
+    train(model, splits[0], splits[1], epochs=100, lr=0.05, dropout=0.5)
     first = model.predict(splits[4])
     second = model.predict(splits[4])
     print(

@@ -239,7 +239,7 @@ def main() -> None:
     table: dict[int, dict[str, list[float]]] = {}
 
     for n_target in TARGET_SIZES:
-        rows = {k: [] for k in STRATEGIES}
+        rows: dict = {k: [] for k in STRATEGIES}
         for seed in SEEDS:
             x_tr, y_tr = make_data(
                 n_target, "target", np.random.default_rng(300 + seed)
@@ -285,14 +285,14 @@ def main() -> None:
         )
 
     small, large = TARGET_SIZES[0], TARGET_SIZES[-1]
-    gains = {
-        n: np.mean(table[n]["probe"]) - np.mean(table[n]["scratch"])
+    probe_gains: dict[int, float] = {
+        n: float(np.mean(table[n]["probe"]) - np.mean(table[n]["scratch"]))
         for n in TARGET_SIZES
     }
-    peak = max(gains, key=lambda n: gains[n])
+    peak = max(probe_gains, key=lambda n: probe_gains[n])
     print("\n--- 结论 ---")
     print(
-        f"  1. 迁移收益不是「样本越少越大」：峰值出现在 {peak} 条（{gains[peak]:+.3f}），"
+        f"  1. 迁移收益不是「样本越少越大」：峰值出现在 {peak} 条（{probe_gains[peak]:+.3f}），"
         f"{small} 条时只有 {gains[small]:+.3f}，{large} 条时收窄到 {gains[large]:+.3f}。"
     )
     print(

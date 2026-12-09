@@ -33,10 +33,10 @@ _PREDICATES = [
     "在 餐厅 吃 饭",
     "去 医院 看 病",
 ]
-CORPUS = [
+CORPUS_LINES = [
     f"{p} {t} {pred} 。" for p in _PRONOUNS for t in _TIMES for pred in _PREDICATES
 ]
-CORPUS = [line.split() for line in CORPUS]
+CORPUS = [line.split() for line in CORPUS_LINES]
 
 VOCAB = [MASK, PAD] + sorted({tok for sent in CORPUS for tok in sent})
 TOKEN_ID = {tok: i for i, tok in enumerate(VOCAB)}

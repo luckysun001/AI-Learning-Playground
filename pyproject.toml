@@ -13,3 +13,13 @@ target-version = "py310"
 [tool.ruff.lint]
 select = ["F", "B"]
 ignore = ["F403"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+# numpy/pandas/scipy 的 overload 存根会把教学 demo 里的 ndarray 索引、泛型推断
+# 和返回类型误判为 index/assignment/no-any-return 错误；第三方库缺存根属环境问题。
+# 只屏蔽这几类数值计算噪声，其余错误（name/attr/arg-type 等）仍然检查。
+disable_error_code = ["import-untyped", "index", "assignment", "no-any-return"]

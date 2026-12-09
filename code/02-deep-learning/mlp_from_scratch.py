@@ -14,6 +14,7 @@ NumPy 从零实现 MLP：前向 / 反向 / 梯度检查 / 训练
 from __future__ import annotations
 
 import numpy as np
+from typing import Any
 
 # ---------------------------------------------------------------------------
 # 1. 数据与基础算子
@@ -250,7 +251,7 @@ def train(
 ):
     """小批量 SGD 训练；给定验证集时记录最优参数，支持早停并回滚。"""
     rng = np.random.default_rng(seed)
-    history = {
+    history: dict[str, Any] = {
         "train_loss": [],
         "val_loss": [],
         "best_epoch": 0,

@@ -155,7 +155,7 @@ def train_multitask(steps: int = META_STEPS, seed: int = 0):
 def evaluate(init, seed: int = 12345) -> dict[str, np.ndarray]:
     """在 N_EVAL_TASKS 个新任务上比较「适配前 / 适配后」的 query MSE。"""
     rng = np.random.default_rng(seed)
-    out = {"adapt5": [], "adapt0": [], "adapt1": []}
+    out: dict[str, list] = {"adapt5": [], "adapt0": [], "adapt1": []}
     for _ in range(N_EVAL_TASKS):
         (xs, ys), (xq, yq) = sample_task(rng)
         out["adapt0"].append(mse(init, xq, yq))

@@ -72,7 +72,7 @@ def bm25_scores(
     tokenized = [tokenize(d) for d in docs]
     lengths = [len(t) for t in tokenized]
     avgdl = sum(lengths) / len(lengths) if lengths else 0.0
-    df = Counter()
+    df: Counter = Counter()
     for tokens in tokenized:
         df.update(set(tokens))
     scores = [0.0] * len(docs)

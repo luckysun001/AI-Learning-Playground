@@ -110,7 +110,7 @@ def main() -> None:
     print("\n=== 2. 量化误差对比（正态权重，block=64，10 次随机平均）===")
     int4 = build_uniform_grid(bits=4)
     int8 = build_uniform_grid(bits=8)
-    results = {"NF4": [], "INT4 均匀": [], "INT8 均匀": []}
+    results: dict[str, list] = {"NF4": [], "INT4 均匀": [], "INT8 均匀": []}
     for _ in range(10):
         w = rng.normal(0.0, 0.02, 200_000)
         results["NF4"].append(mse_for(grid, w, 64))

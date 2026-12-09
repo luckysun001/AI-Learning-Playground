@@ -218,9 +218,9 @@ def response_accuracy(model: NextTokenMLP) -> float:
 
 
 def generate(model: NextTokenMLP, inst: str, max_new: int = 6) -> list[str]:
-    ids = [I_OPEN] + inst.split() + [I_CLOSE, R_OPEN]
-    ids = [TOKEN_ID[t] for t in ids]
-    out = []
+    tokens: list[str] = [I_OPEN] + inst.split() + [I_CLOSE, R_OPEN]
+    ids: list[int] = [TOKEN_ID[t] for t in tokens]
+    out: list[str] = []
     for _ in range(max_new):
         p = model.probs(encode_context(ids, len(ids))[None, :])[0]
         nxt = int(p.argmax())

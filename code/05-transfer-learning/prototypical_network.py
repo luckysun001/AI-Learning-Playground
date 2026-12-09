@@ -64,7 +64,10 @@ def sample_episode(
 ):
     """从池子里抽 n_way 个类，每类取 n_shot 条 support + n_query 条 query。"""
     chosen = rng.choice(pool["classes"], size=n_way, replace=False)
-    s_idx, s_y, q_idx, q_y = [], [], [], []
+    s_idx: list = []
+    s_y: list = []
+    q_idx: list = []
+    q_y: list = []
     for label, cls in enumerate(chosen):
         idx = pool["by_class"][cls]
         pick = rng.permutation(idx)
