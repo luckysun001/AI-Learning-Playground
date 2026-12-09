@@ -90,7 +90,7 @@ def main() -> None:
         f"D/N ∈ [{obs[:, 1].min() / obs[:, 0].min():.1f}, {obs[:, 1].max() / obs[:, 0].max():.1f}]"
     )
     print(f"{'N':>10}{'D':>14}{'D/N':>8}{'loss':>9}")
-    for (n, d), lo in zip(obs, losses):
+    for (n, d), lo in zip(obs, losses, strict=True):
         print(f"{n:>10.2e}{d:>14.2e}{d / n:>8.1f}{lo:>9.4f}")
 
     fitted = fit(obs, losses)

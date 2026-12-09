@@ -68,7 +68,7 @@ class MLP:
         rng = np.random.default_rng(seed)
         self.W = [
             rng.normal(0.0, np.sqrt(2.0 / fan_in), size=(fan_in, fan_out))
-            for fan_in, fan_out in zip(sizes[:-1], sizes[1:])
+            for fan_in, fan_out in zip(sizes[:-1], sizes[1:], strict=True)
         ]
         self.b = [np.zeros(fan_out) for fan_out in sizes[1:]]
 

@@ -45,13 +45,14 @@ def vectorization_curve(sizes=(10, 100, 1000, 10000, 100000, 1000000)) -> list[d
         x = rng.normal(size=n)
         y = rng.normal(size=n)
 
-        def loop():
+        # 用默认参数把本轮循环变量绑进函数，避免闭包统一引用最后一轮的 n/x/y
+        def loop(n=n, x=x, y=y):
             acc = 0.0
             for i in range(n):
                 acc += x[i] * y[i]
             return acc
 
-        def vec():
+        def vec(x=x, y=y):
             return float(np.dot(x, y))
 
         vec()  # warmup：BLAS 首次调用要建线程池，会污染第一次测量

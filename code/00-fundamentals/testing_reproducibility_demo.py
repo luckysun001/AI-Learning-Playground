@@ -191,7 +191,9 @@ def spawn_streams(seed: int = 42, n_streams: int = 4, draws: int = 3) -> dict:
     ]
     return {
         "values": values,
-        "stable": all(np.array_equal(a, b) for a, b in zip(values, values2)),
+        "stable": all(
+            np.array_equal(a, b) for a, b in zip(values, values2, strict=True)
+        ),
         "distinct": len({tuple(v.tolist()) for v in values}) == n_streams,
     }
 

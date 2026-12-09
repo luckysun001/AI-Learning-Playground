@@ -90,7 +90,7 @@ class Embedder:
         rng = np.random.default_rng(seed)
         self.W = [
             rng.normal(0, np.sqrt(2 / i), size=(i, o))
-            for i, o in zip(sizes[:-1], sizes[1:])
+            for i, o in zip(sizes[:-1], sizes[1:], strict=True)
         ]
         self.b = [np.zeros(o) for o in sizes[1:]]
 
@@ -174,8 +174,8 @@ def episode_loss_and_grads(model: Embedder, xs, ys, xq, yq, n_way: int):
     gW_s, gb_s = model.backward(cache_s, dhs)
     return (
         loss,
-        [a + b for a, b in zip(gW_q, gW_s)],
-        [a + b for a, b in zip(gb_q, gb_s)],
+        [a + b for a, b in zip(gW_q, gW_s, strict=True)],
+        [a + b for a, b in zip(gb_q, gb_s, strict=True)],
     )
 
 

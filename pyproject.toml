@@ -11,5 +11,5 @@ line-length = 88
 target-version = "py310"
 
 [tool.ruff.lint]
-select = ["F"]
+select = ["F", "B"]
 ignore = ["F403"]

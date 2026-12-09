@@ -310,7 +310,7 @@ def main() -> None:
     ps, H = bernoulli_curve()
     print(
         "    Bernoulli(p) 的熵："
-        + "  ".join(f"p={p:.3g}→{h:.4f}" for p, h in zip(ps, H))
+        + "  ".join(f"p={p:.3g}→{h:.4f}" for p, h in zip(ps, H, strict=True))
     )
     print(f"    → 最大值在 p=0.5，等于 ln2 = {np.log(2):.6f}；两端趋于 0。")
     print(f"    H(p,q) - H(p) - KL(p‖q) 的最大残差 = {ce_identity():.2e}（恒等式成立）")

@@ -57,7 +57,9 @@ def main():
         woe_maps[col] = woe_map
         ivs[col] = iv
         df[col + "_woe"] = df[col].apply(
-            lambda v: next((woe_maps[col][b] for b in woe_maps[col] if v in b), 0.0)
+            lambda v, col=col: next(
+                (woe_maps[col][b] for b in woe_maps[col] if v in b), 0.0
+            )
         )
 
     print("【案例4 · 信贷评分卡（WOE + 逻辑回归）】")
@@ -72,7 +74,7 @@ def main():
     auc = roc_auc_score(y_test, clf.predict_proba(X_test)[:, 1])
     print(f"  逻辑回归 AUC={auc:.3f}")
     coefs = dict(
-        zip(["income_woe", "debt_woe"], np.round(clf.coef_[0], 3), strict=False)
+        zip(["income_woe", "debt_woe"], np.round(clf.coef_[0], 3), strict=True)
     )
     print("  WOE 系数（正=降低违约概率）：", coefs)
 

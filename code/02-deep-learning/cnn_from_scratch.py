@@ -33,7 +33,7 @@ def receptive_field(kernels, strides=None) -> int:
     """逐层累加感受野：r_l = r_{l-1} + (k_l - 1) * ∏_{i<l} s_i。"""
     rf = 1
     jump = 1
-    for kernel, stride in zip(kernels, strides or [1] * len(kernels)):
+    for kernel, stride in zip(kernels, strides or [1] * len(kernels), strict=True):
         rf += (kernel - 1) * jump
         jump *= stride
     return rf

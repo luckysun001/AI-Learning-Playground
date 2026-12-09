@@ -40,7 +40,7 @@ class SGD(Optimizer):
     name = "SGD"
 
     def step(self, params, grads) -> None:
-        for param, grad in zip(params, grads):
+        for param, grad in zip(params, grads, strict=True):
             param -= self.lr * grad
         self.steps += 1
 
@@ -56,7 +56,7 @@ class Momentum(Optimizer):
     def step(self, params, grads) -> None:
         if self.m is None:
             self.m = [np.zeros_like(p) for p in params]
-        for i, (param, grad) in enumerate(zip(params, grads)):
+        for i, (param, grad) in enumerate(zip(params, grads, strict=True)):
             self.m[i] = self.beta * self.m[i] + grad
             param -= self.lr * self.m[i]
         self.steps += 1
@@ -74,7 +74,7 @@ class RMSProp(Optimizer):
     def step(self, params, grads) -> None:
         if self.v is None:
             self.v = [np.zeros_like(p) for p in params]
-        for i, (param, grad) in enumerate(zip(params, grads)):
+        for i, (param, grad) in enumerate(zip(params, grads, strict=True)):
             self.v[i] = self.beta * self.v[i] + (1 - self.beta) * grad * grad
             param -= self.lr * grad / (np.sqrt(self.v[i]) + self.eps)
         self.steps += 1
@@ -103,7 +103,7 @@ class Adam(Optimizer):
             self.v = [np.zeros_like(p) for p in params]
         self.steps += 1
 
-        for i, (param, grad) in enumerate(zip(params, grads)):
+        for i, (param, grad) in enumerate(zip(params, grads, strict=True)):
             self.m[i] = self.beta1 * self.m[i] + (1 - self.beta1) * grad
             self.v[i] = self.beta2 * self.v[i] + (1 - self.beta2) * grad * grad
             # 偏差修正：解决 m、v 零初始化导致前几步更新偏小
@@ -125,7 +125,7 @@ class AdamW(Adam):
             self.v = [np.zeros_like(p) for p in params]
         self.steps += 1
 
-        for i, (param, grad) in enumerate(zip(params, grads)):
+        for i, (param, grad) in enumerate(zip(params, grads, strict=True)):
             self.m[i] = self.beta1 * self.m[i] + (1 - self.beta1) * grad
             self.v[i] = self.beta2 * self.v[i] + (1 - self.beta2) * grad * grad
             m_hat = self.m[i] / (1 - self.beta1**self.steps)
@@ -234,7 +234,9 @@ def demo_compare() -> None:
     print("\n--- warmup + cosine 调度曲线（共 100 步，峰值 lr=0.1）---")
     marks = [0, 5, 10, 25, 50, 75, 99]
     values = [cosine_with_warmup(s, 100, 0.1, warmup=10) for s in marks]
-    print("  " + "  ".join(f"step{m}={v:.4f}" for m, v in zip(marks, values)))
+    print(
+        "  " + "  ".join(f"step{m}={v:.4f}" for m, v in zip(marks, values, strict=True))
+    )
 
 
 if __name__ == "__main__":

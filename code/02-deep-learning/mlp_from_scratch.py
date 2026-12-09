@@ -96,7 +96,7 @@ class MLP:
         self.l2 = float(l2)
         self.W = []
         self.b = []
-        for fan_in, fan_out in zip(self.sizes[:-1], self.sizes[1:]):
+        for fan_in, fan_out in zip(self.sizes[:-1], self.sizes[1:], strict=True):
             # He 初始化：适配 ReLU，方差 2/fan_in
             self.W.append(rng.normal(0.0, np.sqrt(2.0 / fan_in), (fan_in, fan_out)))
             self.b.append(np.zeros(fan_out))
@@ -196,7 +196,7 @@ def gradient_check(model: MLP, X, y, eps: float = 1e-5, samples_per_param: int =
     results = []
 
     for name, params, grads in (("W", model.W, dW), ("b", model.b, db)):
-        for layer, (param, grad) in enumerate(zip(params, grads)):
+        for layer, (param, grad) in enumerate(zip(params, grads, strict=True)):
             flat_param = param.reshape(-1)
             flat_grad = grad.reshape(-1)
             count = min(samples_per_param, flat_param.size)

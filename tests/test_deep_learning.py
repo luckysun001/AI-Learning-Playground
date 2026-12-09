@@ -192,7 +192,9 @@ def test_cosine_with_warmup_shape():
     values = [
         cosine_with_warmup(s, total, lr_max, warmup) for s in range(warmup, total)
     ]
-    assert all(a >= b - 1e-9 for a, b in zip(values, values[1:]))  # 退火段单调不增
+    assert all(
+        a >= b - 1e-9 for a, b in zip(values, values[1:], strict=False)
+    )  # 退火段单调不增
 
 
 def test_adam_training_converges():
@@ -337,7 +339,7 @@ def test_gradient_decays_with_sequence_length():
     model = VanillaRNN(d_in=2, hidden=8, n_classes=2, seed=0)
     norms = [bptt_jacobian_norm(model, T) for T in (2, 4, 8, 16)]
 
-    assert all(a > b for a, b in zip(norms, norms[1:])), norms
+    assert all(a > b for a, b in zip(norms, norms[1:], strict=False)), norms
 
 
 def test_rnn_learns_first_token_task():
