@@ -20,7 +20,9 @@ import numpy as np
 try:  # NumPy 2.x 把 trapz 改名成 trapezoid
     _trapz = np.trapezoid
 except AttributeError:  # pragma: no cover - 老版本 NumPy
-    _trapz = np.trapz
+    # NumPy 2.x 的存根已删除 trapz，直接写 np.trapz 会被 mypy 判为 attr-defined；
+    # 这里必须动态取值，故豁免 B009
+    _trapz = getattr(np, "trapz")  # noqa: B009
 
 
 def fmt(arr, precision: int = 4) -> str:
