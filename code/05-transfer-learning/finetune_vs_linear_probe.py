@@ -293,7 +293,7 @@ def main() -> None:
     print("\n--- 结论 ---")
     print(
         f"  1. 迁移收益不是「样本越少越大」：峰值出现在 {peak} 条（{probe_gains[peak]:+.3f}），"
-        f"{small} 条时只有 {gains[small]:+.3f}，{large} 条时收窄到 {gains[large]:+.3f}。"
+        f"{small} 条时只有 {probe_gains[small]:+.3f}，{large} 条时收窄到 {probe_gains[large]:+.3f}。"
     )
     print(
         "     样本太少时探针自己的边界也估不准；样本足够时从零训练也能学会 —— 中间那段才是迁移的甜点区。"
