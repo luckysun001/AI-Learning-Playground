@@ -15,9 +15,10 @@ select = ["F", "B"]
 ignore = ["F403"]
 
 [tool.mypy]
-# 不固定 python_version：CI 的 3.11/3.12 矩阵各自按本体解释器检查。
-# 写死 3.11 会让 3.12 runner 上 numpy 2.5 的 stub（使用 PEP 695 的 type 语句）
-# 直接报 syntax error —— 那是第三方 stub 与目标版本不匹配，不是本项目类型错误。
+# 固定为最低支持版本：3.11 编译，保证不会放行 3.12 专属语法。
+# 相应地 requirements-base.txt 把 numpy 限制在 <2.5 —— numpy 2.5 的存根使用
+# PEP 695 的 type 语句，目标版本 3.11 时 mypy 无法解析。
+python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
