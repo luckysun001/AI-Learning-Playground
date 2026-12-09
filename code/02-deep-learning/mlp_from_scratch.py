@@ -13,8 +13,9 @@ NumPy 从零实现 MLP：前向 / 反向 / 梯度检查 / 训练
 
 from __future__ import annotations
 
-import numpy as np
 from typing import Any
+
+import numpy as np
 
 # ---------------------------------------------------------------------------
 # 1. 数据与基础算子
