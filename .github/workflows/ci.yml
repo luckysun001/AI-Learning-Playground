@@ -74,6 +74,7 @@ jobs:
           python code/05-transfer-learning/maml_from_scratch.py
           python code/06-rag/mini_rag_from_scratch.py
           python code/07-agent/mini_agent_from_scratch.py
+          python code/07-agent/mini_mcp_from_scratch.py
           python code/07-agent/plan_and_reflect_demo.py
           python code/08-multi-agent/mini_multi_agent.py
           python code/08-multi-agent/debate_consensus_demo.py

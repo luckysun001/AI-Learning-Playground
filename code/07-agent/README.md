@@ -1,12 +1,13 @@
 # Agent 智能体 · 实战代码
 
-> 状态：✅ 已完成（两个零依赖脚本 + 32 项离线测试）
+> 状态：✅ 已完成（三个零依赖脚本 + 离线测试）
 
 本目录用**纯标准库**实现一个最小可用的 Agent 骨架，不需要任何 API Key 或第三方包：
 
 | 脚本 | 内容 | 对应文档 |
 |---|---|---|
 | [mini_agent_from_scratch.py](mini_agent_from_scratch.py) | `ToolSpec` / `ToolRegistry` / `parse_step` / `ReActAgent` / `ScriptedLLM` | [react.md](../../docs/agent/react.md) · [tool-calling.md](../../docs/agent/tool-calling.md) |
+| [mini_mcp_from_scratch.py](mini_mcp_from_scratch.py) | `RpcRequest/RpcResponse` / `ToolServer` / `run_stdio` / `MiniMcpClient` | [mcp.md](../../docs/agent/mcp.md) |
 | [plan_and_reflect_demo.py](plan_and_reflect_demo.py) | `PlanAndExecuteAgent`（含 replan）/ `ReflectiveWriter` / `ConversationMemory` | [planning-and-reflection.md](../../docs/agent/planning-and-reflection.md) · [memory.md](../../docs/agent/memory.md) |
 | [prompts/](prompts/) | 六种模式的提示词模板（占位符 + Python 用法示例） | [prompt_templates.md](../../docs/agent/prompt_templates.md) |
 
@@ -17,6 +18,7 @@ cd code/07-agent
 
 # 无任何依赖，直接跑
 python mini_agent_from_scratch.py    # ReAct 多步调用 + 错误降级演示
+python mini_mcp_from_scratch.py      # MCP 握手 + 工具发现 + 调用 + stdio 往返
 python plan_and_reflect_demo.py      # 规划/重规划 + 反思修订 + 三层记忆
 ```
 

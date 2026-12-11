@@ -15,6 +15,24 @@
 
 ---
 
+## 2026-12-11 · Agent（MCP 协议）
+
+### 新增 · Agent 模块补 MCP（6/5 → 6/6）
+
+- `docs/agent/mcp.md`：三层架构（应用/消息/传输）、$N\times M\to N+M$ 集成税、三大原语（tools / resources / prompts）分工、initialize→tools/list→tools/call 生命周期、与 Function Calling 的关系，以及传输解耦/错误结构化/通知语义/安全边界等工程细节。
+- `pseudocode/agent/mcp.md`：JSON-RPC 消息结构、服务器方法分发、客户端调用、stdio 帧四段伪代码，附复杂度分析。
+- `code/07-agent/mini_mcp_from_scratch.py`（纯标准库 + 零 API Key）：`RpcRequest/RpcResponse` 消息层、`ToolServer` 应用层的握手/发现/调用与工具异常结构化降级、`run_stdio` 传输层、`MiniMcpClient` 客户端，主函数跑通「握手→发现→调用→stdio 往返」完整闭环。
+- `tests/test_mini_mcp.py`：24 项测试覆盖消息解析与三类错误码、握手/工具清单/调用/未知方法/未知工具、工具异常转 `isError`、stdio 读写与通知无响应、客户端全流程与错误路径。
+
+### 变更
+
+- `docs/agent/README.md`、`code/07-agent/README.md`：文档索引/阅读顺序/实战脚本表补 MCP 一行，状态更新为五篇文档 + 三个脚本。
+- 根 `README.md`：Agent 模块进度补 MCP，测试总数 393 → **417**。
+- `.github/workflows/ci.yml`：冒烟脚本列表加入 `mini_mcp_from_scratch.py`（31 → 32 个）。
+- 全仓测试 393 → **417 项**；覆盖率 70.5% → 71%。
+
+---
+
 ## 2026-12-03 · 数学基础（Python 工程化）
 
 ### 新增 · Python 工程化（🚧 3/4 → 4/4，模块收尾）
